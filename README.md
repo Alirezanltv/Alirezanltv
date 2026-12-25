@@ -18,15 +18,18 @@ No alerts from an AI camera can mean nothing happened, or that the camera stoppe
 ## What I build
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph V["Video analytics"]
     direction LR
-    A[Camera streams] --> B[Decode<br/>GStreamer] --> C[Detect<br/>TensorRT] --> D[Track<br/>DeepStream] --> E[Rules and alerts<br/>C++]
+    A[Camera streams] --> B[Decode<br/>GStreamer] --> C[Detect<br/>TensorRT] --> D[Track<br/>DeepStream] --> E[Rules, alerts<br/>C++]
   end
   subgraph R["Document RAG"]
     direction LR
     F[Documents] --> G[Parse] --> H[Chunk and index] --> I[Retrieve] --> J[Answer with sources]
   end
+  V ~~~ R
+  style V fill:none,stroke:#8b949e
+  style R fill:none,stroke:#8b949e
 ```
 
 ## Experience
